@@ -1,0 +1,17 @@
+/target
+/dist
+/* outputs/
+**/*.rs.bk
+*.pdb
+*.log
+*.zip
+.env
+.idea/
+.vscode/
+.obsidian/
+*.secret
+*.secret.*
+release-key.secret
+analytics.secret.toml
+RELEASING.txt
+DEVELOPMENT.md

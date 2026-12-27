@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/pages.css">
+<style>
+  .layout { display: grid; grid-template-columns: 180px minmax(0, 600px); justify-content: center; gap: 56px; padding: 48px 28px 80px; }
+  aside { position: sticky; top: 48px; align-self: start; }
+  aside .search-field { margin-bottom: 14px; }
+  aside .search-field .field { width: 100%; }
+  nav.side { display: grid; gap: 2px; }
+  nav.side a { display: flex; align-items: center; height: 32px; padding: 0 12px; border-radius: var(--radius); color: var(--text-3); white-space: nowrap; }
+  nav.side a:hover { color: var(--text); }
+  nav.side a.on { background: var(--hover); color: var(--text); }
+  main h1 { margin-bottom: 28px; }
+  .group { margin-bottom: 32px; scroll-margin-top: 24px; }
+  .group > h2 { margin-bottom: 6px; color: var(--text-3); font-size: 12px; font-weight: 400; }
+  .set { display: flex; align-items: center; gap: 24px; min-height: 48px; padding: 8px 0; }
+  .set + .set, .set + .more, .imp + .set { border-top: 1px solid var(--border); }
+  .set .txt { flex: 1; min-width: 0; }
+  .set .desc { margin-top: 2px; color: var(--text-3); font-size: 12px; }
+  .set .desc.err { color: var(--danger); }
+  .set .ctl { display: flex; align-items: center; gap: 8px; flex: none; }
+  .set .val { min-width: 42px; text-align: right; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .set input.field.wide { width: 240px; }
+  .more { width: 100%; height: 40px; padding: 0; text-align: left; border: 0; background: none; color: var(--text-3); font-size: 12px; }
+  .more:hover { color: var(--text); }
+  .radios { display: grid; }
+  .radio { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .radio + .radio { border-top: 1px solid var(--border); }
+  .radio input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .radio .rd { color: var(--text-3); font-size: 12px; }
+  .swatches { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; }
+  .swatch.on { outline: 2px solid var(--text); outline-offset: 2px; }
+  .swatch-custom { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; overflow: hidden; outline: 1px dashed var(--text-3); outline-offset: 2px; margin-left: 4px; }
+  .swatch-custom::-webkit-color-swatch-wrapper { padding: 0; }
+  .swatch-custom::-webkit-color-swatch { border: 0; }
+  .kbd { margin-left: 8px; color: var(--text-3); font-size: 12px; }
+  table.keys { width: 100%; border-collapse: collapse; }
+  table.keys td { padding: 10px 0; }
+  table.keys tr + tr td { border-top: 1px solid var(--border); }
+  table.keys td:last-child { text-align: right; white-space: nowrap; }
+  .note { color: var(--text-3); font-size: 12px; }
+  .imp-what { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .imp-opt { display: flex; align-items: center; gap: 10px; }
+  .imp-opt.off { opacity: .45; }
+  .imp-go { display: flex; align-items: center; gap: 14px; padding: 4px 0 14px; }
+  .imp-status { color: var(--text-2); font-size: 12px; }
+  .upd-notes { max-height: 160px; margin-top: 8px; color: var(--text-2); font-size: 12px; white-space: pre-wrap; overflow: auto; user-select: text; }
+  .btn.hk .kbd { margin: 0; color: var(--text); }
+  .btn.hk .hk-edit { display: grid; color: var(--text-3); }
+  .btn.hk.rec { color: var(--accent); }
+  .vbar { height: 3px; margin-top: 8px; background: var(--hover); overflow: hidden; }
+  .vbar i { display: block; height: 100%; background: var(--accent); transition: width .3s ease; }
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+    aside { position: static; }
+    nav.side { grid-auto-flow: column; justify-content: start; overflow-x: auto; }
+  }
+</style>
+<script src="/icons.js"></script>
+<script src="/bridge.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <label class="search-field"><span id="search-ico"></span><input class="field" id="q" type="search" placeholder="Search" aria-label="Search settings"></label>
+    <nav class="side" id="side"></nav>
+  </aside>
+  <main>
+    <h1 id="title">Settings</h1>
+    <div id="content"></div>
+  </main>
+</div>
+<script src="/settings.js"></script>
+</body>
+</html>

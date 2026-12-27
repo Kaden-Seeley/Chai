@@ -1,0 +1,21 @@
+Photos on the new tab page. Resized and cropped for Chai.
+
+Unsplash photos: CC0 if published before June 8, 2017, otherwise the Unsplash License (https://unsplash.com/license).
+Pexels photos: the Pexels License (https://www.pexels.com/license/).
+
+lake.webp: Peter Thomas, Unsplash, https://unsplash.com/photos/Dxod5pdRtsk
+dunes.webp: David Emrich, Unsplash, https://unsplash.com/photos/A9mr3TPoj0k
+canyon.webp: Ashim D'Silva, Unsplash, https://unsplash.com/photos/WeYamle9fDM
+ridges.webp: Benjamin Voros, Unsplash, https://unsplash.com/photos/yrwpJwDNSHE
+fern.webp: Nick Cooper, Unsplash, https://unsplash.com/photos/_1UF_3TlKcQ
+shore.webp: Nattu Adnan, Unsplash, https://unsplash.com/photos/Ai2TRdvI6gM
+valley.webp: Aniket Deole, Unsplash, https://unsplash.com/photos/M6XC789HLe8
+dusk.webp: Ian Beckley, Pexels, https://www.pexels.com/photo/photo-of-snow-capped-mountain-during-evening-2440024/
+pier.webp: Paul Carmona, Unsplash, https://unsplash.com/photos/ces8_Bo7bhQ
+dahlia.webp: Tj Holowaychuk, Unsplash, https://unsplash.com/photos/iGrsa9rL11o
+forest.webp: Carmine De Fazio, Unsplash, https://unsplash.com/photos/3ytjETpQMNY
+sunrise.webp: Luca Bravo, Unsplash, https://unsplash.com/photos/4yta6mU66dE
+juniper.webp: Pablo Garcia Saldaña, Unsplash, https://unsplash.com/photos/15d_4S2tJsQ
+cliffs.webp: Rob Bye, Unsplash, https://unsplash.com/photos/Kc7xqFTtcc4
+glacier.webp: Ryan Schroeder, Unsplash, https://unsplash.com/photos/Gg7uKdHFb_c
+tulips.webp: Leigh Kendell, Unsplash, https://unsplash.com/photos/-So60UAgCtU

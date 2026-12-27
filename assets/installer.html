@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chai Setup</title>
+<style>
+  :root {
+    --bg: #1a1a1a; --surface: #292929; --surface-2: #303030; --hover: rgba(255,255,255,.06);
+    --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+    --text: #e8e8e8; --text-2: #a2a2a2; --text-3: #868686;
+    --accent: #e0a35c; --on-accent: #1b1208; --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --danger: #f2766b; --ok: #7cc08a; --ease: cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--text); overflow: hidden; user-select: none; cursor: default;
+    font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  #bar { height: 38px; flex: none; display: flex; align-items: center; padding-left: 14px; gap: 8px; color: var(--text-2); font-size: 12px; }
+  #bar .logo { width: 16px; height: 16px; }
+  #bar .drag { flex: 1; align-self: stretch; }
+  .wc { width: 46px; height: 38px; border: 0; background: transparent; color: var(--text-2); display: grid; place-items: center; }
+  .wc:hover { background: var(--hover); color: var(--text); }
+  .wc.x:hover { background: #c42b1c; color: #fff; }
+  .wc svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.4; fill: none; }
+
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 40px 28px; text-align: center; }
+  .view { display: none; flex: 1; width: 100%; flex-direction: column; align-items: center; animation: rise .35s var(--ease); }
+  .view.on { display: flex; }
+  @keyframes rise { from { opacity: 0; } }
+  .hero { height: 56px; display: grid; place-items: center; margin: 16px 0 14px; }
+  .hero svg { width: 46px; height: 46px; }
+  .hero.ok { color: var(--ok); }
+  .hero.err { color: var(--danger); }
+  .hero.ok svg, .hero.err svg { width: 38px; height: 38px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: 21px; font-weight: 650; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--text-2); margin: 0 0 18px; max-width: 420px; }
+  .card { width: 100%; max-width: 440px; text-align: left; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 11px 14px; }
+  .opt input { appearance: none; width: 18px; height: 18px; margin: 0; border-radius: 5px; border: 1.5px solid var(--border-2); flex: none; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+  .opt input:checked { background: var(--accent); border-color: var(--accent); }
+  .opt input:checked::after { content: ""; width: 9px; height: 5px; border: solid var(--on-accent); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .opt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt .t { flex: 1; }
+  .opt .d { color: var(--text-3); font-size: 11.5px; }
+  .where { margin-top: 12px; color: var(--text-3); font-size: 11.5px; max-width: 440px; overflow-wrap: anywhere; }
+  .spacer { flex: 1; min-height: 12px; }
+  .actions { display: flex; gap: 10px; justify-content: center; }
+  button.btn { height: 36px; padding: 0 20px; border-radius: 8px; border: 0; background: var(--hover); color: var(--text); font: inherit; font-weight: 600; transition: background .15s; }
+  button.btn:hover { background: var(--surface-2); }
+  button.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; min-width: 150px; }
+  button.btn.primary:hover { filter: brightness(1.07); }
+  button.btn.danger { background: var(--danger); color: #2a0d0a; border-color: transparent; min-width: 150px; }
+  button.btn:disabled { opacity: .5; }
+  button.btn:focus { outline: none; }
+  button.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { width: 100%; max-width: 420px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: 18px 0 10px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .25s var(--ease); }
+  .progress.indef i { width: 35%; animation: indef 1.2s ease-in-out infinite; }
+  @keyframes indef { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+  .detail { color: var(--text-3); font-size: 12px; min-height: 18px; font-variant-numeric: tabular-nums; }
+  .msg { color: var(--text-2); max-width: 440px; white-space: pre-wrap; user-select: text; overflow: auto; max-height: 120px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="logo" data-logo></span><span id="bar-title">Chai Setup</span>
+  <div class="drag" id="drag"></div>
+  <button class="wc" id="min" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+  <button class="wc x" id="close" title="Close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+</div>
+<main>
+  <section class="view" id="v-install">
+    <div class="hero" data-logo></div>
+    <h1 id="i-title">Install Chai</h1>
+    <p class="sub" id="i-sub">A fast, lightweight browser. Setup downloads the newest version and keeps it up to date.</p>
+    <div class="card">
+      <label class="opt"><input type="checkbox" id="o-desktop" checked><span class="t">Create a desktop shortcut</span></label>
+      <label class="opt"><input type="checkbox" id="o-launch" checked><span class="t">Open Chai when setup finishes</span></label>
+    </div>
+    <div class="where" id="i-where"></div>
+    <div class="spacer"></div>
+    <div class="actions"><button class="btn primary" id="install">Install</button></div>
+  </section>
+
+  <section class="view" id="v-work">
+    <div class="hero" data-logo></div>
+    <h1 id="w-title">Installing Chai</h1>
+    <div class="progress indef" id="bar-p"><i></i></div>
+    <div class="detail" id="w-detail"></div>
+    <div class="spacer"></div>
+  </section>
+
+  <section class="view" id="v-done">
+    <div class="hero ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="d-title">Chai is installed</h1>
+    <p class="sub" id="d-sub"></p>
+    <div class="spacer"></div>
+    <div class="actions" id="d-actions"></div>
+  </section>
+
+  <section class="view" id="v-error">
+    <div class="hero err"><svg viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17.3v.2"/></svg></div>
+    <h1 id="e-title">Setup couldn't finish</h1>
+    <p class="msg" id="e-msg"></p>
+    <div class="spacer"></div>
+    <div class="actions"><button class="btn" id="e-close">Close</button><button class="btn primary" id="retry">Try again</button></div>
+  </section>
+
+  <section class="view" id="v-uninstall">
+    <div class="hero" data-logo></div>
+    <h1>Uninstall Chai</h1>
+    <p class="sub">Removes Chai, its shortcuts and its entry in Windows' installed apps.</p>
+    <div class="card">
+      <label class="opt"><input type="checkbox" id="o-data"><span class="t">Also delete my browsing data<div class="d">Bookmarks, history, saved passwords, sign-ins, extensions and settings. This can't be undone.</div></span></label>
+    </div>
+    <div class="spacer"></div>
+    <div class="actions"><button class="btn" id="u-cancel">Cancel</button><button class="btn danger" id="uninstall">Uninstall</button></div>
+  </section>
+</main>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const send = (m) => window.ipc.postMessage(JSON.stringify(m));
+const LOGO = '__LOGO__';
+document.querySelectorAll('[data-logo]').forEach((el) => { el.innerHTML = LOGO; });
+
+let mode = 'install';
+let lastAction = null;
+function show(id) {
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + id));
+}
+const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
+
+window.setup = {
+  init(s) {
+    mode = s.mode;
+    if (mode === 'uninstall') { $('bar-title').textContent = 'Uninstall Chai'; show('uninstall'); return; }
+    $('i-where').textContent = 'Installs for you only, in ' + s.dir + '. No administrator rights needed.';
+    if (s.installed) {
+      $('i-title').textContent = 'Chai is already installed';
+      $('i-sub').textContent = `You have version ${s.installed}. Setup can reinstall Chai with the newest version. Your bookmarks, history and settings are kept.`;
+      $('install').textContent = 'Reinstall';
+    }
+    if (s.error) { setup.error(s.error); return; }
+    show('install');
+  },
+  progress(p) {
+    show('work');
+    $('w-title').textContent = p.title;
+    const bar = $('bar-p');
+    const pct = p.total ? Math.min(100, (p.received / p.total) * 100) : null;
+    bar.classList.toggle('indef', pct == null);
+    bar.firstChild.style.width = pct == null ? '' : pct + '%';
+    $('w-detail').textContent = p.total ? `${mb(p.received)} of ${mb(p.total)}` : (p.detail || '');
+  },
+  done(d) {
+    $('d-title').textContent = d.title;
+    $('d-sub').textContent = d.text || '';
+    const box = $('d-actions');
+    box.replaceChildren();
+    const add = (label, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = label; b.onclick = fn; box.appendChild(b); };
+    add('Close', d.canLaunch ? '' : 'primary', () => send({ cmd: 'close' }));
+    if (d.canLaunch) add('Open Chai', 'primary', () => send({ cmd: 'launch' }));
+    show('done');
+  },
+  error(msg) {
+    $('e-msg').textContent = msg;
+    $('retry').hidden = !lastAction;
+    show('error');
+  },
+};
+
+$('install').onclick = () => {
+  lastAction = { cmd: 'install', desktop: $('o-desktop').checked, launch: $('o-launch').checked };
+  send(lastAction);
+};
+$('uninstall').onclick = () => {
+  lastAction = { cmd: 'uninstall', removeData: $('o-data').checked };
+  send(lastAction);
+};
+$('retry').onclick = () => lastAction && send(lastAction);
+$('u-cancel').onclick = () => send({ cmd: 'close' });
+$('e-close').onclick = () => send({ cmd: 'close' });
+$('close').onclick = () => send({ cmd: 'close' });
+$('min').onclick = () => send({ cmd: 'minimize' });
+$('drag').addEventListener('mousedown', (e) => { if (e.button === 0) send({ cmd: 'drag' }); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName === 'BUTTON') return;
+  const b = document.querySelector('.view.on .btn.primary, .view.on .btn.danger');
+  if (b && !b.hidden) b.click();
+});
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'F5' || (e.ctrlKey && ['r', 'p', 'f', 'u'].includes(e.key.toLowerCase()))) e.preventDefault();
+});
+send({ cmd: 'ready' });
+</script>
+</body>
+</html>

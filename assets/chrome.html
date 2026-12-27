@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chai</title>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/chrome.css">
+<script src="/icons.js"></script>
+</head>
+<body>
+<div id="app" data-layout="horizontal">
+  <div id="resize-top" aria-hidden="true"><span data-dir="nw"></span><span data-dir="n"></span><span data-dir="ne"></span></div>
+  <div id="titlebar">
+    <button class="ib" id="collapse" title="Collapse sidebar (Ctrl+B)" aria-label="Collapse sidebar"></button>
+    <div id="title-drag" class="drag"><span id="title-text"></span></div>
+  </div>
+  <div id="strip">
+    <button class="ib" id="newtab" title="New tab (Ctrl+T)"><span class="lbl">New tab</span></button>
+    <div id="bmside" hidden>
+      <button class="srow" id="bm-head" aria-expanded="false"><span class="fav"></span><span class="title">Bookmarks</span><span class="chev"></span></button>
+      <div id="bm-list" role="list" hidden></div>
+    </div>
+    <div id="tabs" role="tablist" aria-label="Tabs"></div>
+    <button class="ib" id="newtab-h" title="New tab (Ctrl+T)"></button>
+    <div id="strip-fill" class="drag"></div>
+    <div id="winctl">
+      <button class="wc" id="wc-min" title="Minimize" aria-label="Minimize"></button>
+      <button class="wc" id="wc-max" title="Maximize" aria-label="Maximize"></button>
+      <button class="wc close" id="wc-close" title="Close" aria-label="Close"></button>
+    </div>
+  </div>
+  <div id="bar">
+    <div id="nav">
+      <button class="ib" id="back" title="Back (Alt+Left)" aria-label="Back"></button>
+      <button class="ib" id="forward" title="Forward (Alt+Right)" aria-label="Forward"></button>
+      <button class="ib" id="reload" title="Reload (Ctrl+R)" aria-label="Reload"></button>
+      <button class="ib" id="home" title="Home page (Alt+Home)" aria-label="Home"></button>
+    </div>
+    <button class="ib" id="omni-btn" title="Search or enter address (Ctrl+L)" aria-label="Search or enter address"></button>
+    <div id="omni">
+      <span id="sec" class="sec"></span>
+      <input id="addr" type="text" spellcheck="false" autocomplete="off" placeholder="Search or enter address" aria-label="Search or enter address">
+      <button id="blocked" class="pill" title="A pop-up was blocked. Click to open it in a new tab." hidden></button>
+      <button id="zoom" class="pill" title="Reset zoom (Ctrl+0)" hidden></button>
+      <button class="ib sm" id="star" title="Bookmark this page (Ctrl+D)" aria-label="Bookmark this page"></button>
+    </div>
+    <div id="actions">
+      <button id="update" class="upd" hidden></button>
+      <span id="private-badge" title="Private window: history, cookies and site data are deleted when it closes" hidden></span>
+      <button class="ib" id="dl" title="Downloads (Ctrl+J)" aria-label="Downloads" hidden></button>
+      <button class="ib" id="ext" title="Extensions" aria-label="Extensions"></button>
+      <button class="ib" id="shield" aria-label="Ad blocker"><span class="badge" hidden></span></button>
+      <button class="ib" id="menu" title="Menu" aria-label="Menu"></button>
+    </div>
+    <div id="progress"></div>
+  </div>
+  <div id="bmbar" role="toolbar" aria-label="Bookmarks bar" hidden></div>
+  <div id="resizer" title="Drag to resize. Double-click to reset."></div>
+</div>
+<script src="/chrome.js"></script>
+</body>
+</html>
